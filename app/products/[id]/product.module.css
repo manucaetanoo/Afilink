@@ -64,8 +64,7 @@
   height: 40px;
   border-radius: 50%;
   background: #f96f08;
-  color: #181917;
-  font-size: 15px;
+  color: #000;
 }
 .classSampleClose {
   min-height: 44px;
@@ -104,6 +103,7 @@
   .purchase { position: static; }
   .purchaseCard { padding: 24px; }
   .price { font-size: 34px; }
+  .classSamplePlayer { max-width: max(180px, calc(56.25svh - 90px - env(safe-area-inset-bottom, 0px))); }
   .mobilePurchase { position: fixed; inset: auto 0 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid #e3e5df; box-shadow: 0 -4px 20px #18191708; }
   .mobilePurchase > div { display: grid; gap: 2px; }
   .mobilePurchase > div > span { font-size: 10px; color: #62645f; }
