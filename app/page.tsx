@@ -23,7 +23,7 @@ const getCachedHomeProducts = unstable_cache(getHomeProducts, ["home-products"],
   tags: ["products"],
 });
 
-const learningWords = ["negociar.", "cocinar.", "reparar.", "vender."];
+const learningWords = ["cocinar.", "negociar.", "reparar.", "vender."];
 const browseHref = catalogHref("", "todos");
 const steps = [
   ["Elegí qué recomendar", "Creá tu cuenta gratis y explorá los productos digitales disponibles."],

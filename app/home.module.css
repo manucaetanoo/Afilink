@@ -4,7 +4,6 @@
   --line: #dde5ee;
   --canvas: #f2f6fc;
   --accent: #b63c0a;
-  --button: #f78211;
   --section-space: clamp(60px, 7vw, 104px);
   color: var(--ink);
   background: #fff;
@@ -100,13 +99,18 @@
   padding: 12px 20px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--button);
-  color: var(--ink);
   transition: background-color .18s ease;
 }
 
-.button:hover {
-  background: #f0963c;
+.button,
+.navbarRegister {
+  background-color: var(--afilink-orange, #f78211);
+  color: var(--afilink-ink, #172847);
+}
+
+.button:hover,
+.navbarRegister:hover {
+  background-color: var(--afilink-orange-hover, #f0963c);
 }
 
 .secondaryButton {

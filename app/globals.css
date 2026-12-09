@@ -5,6 +5,9 @@
 :root {
 /*  --background: #ffffff; */
   --foreground: #171717;
+  --afilink-ink: #172847;
+  --afilink-orange: #f78211;
+  --afilink-orange-hover: #f0963c;
 }
 
 @theme inline {

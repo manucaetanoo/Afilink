@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import s from "@/app/home.module.css";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -87,7 +88,7 @@ export default function HomeNavbar() {
           </Link>
           <Link
             href="/register"
-            className="rounded-full bg-[#F78211] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#d98b3f]"
+            className={cn("rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition", s.navbarRegister)}
           >
             Únete ahora
           </Link>
@@ -147,7 +148,7 @@ export default function HomeNavbar() {
             <Link
               href="/register"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl bg-[#E89C51] px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#d98b3f]"
+              className={cn("rounded-xl px-3 py-3 text-center text-sm font-semibold transition", s.navbarRegister)}
             >
               Únete ahora
             </Link>

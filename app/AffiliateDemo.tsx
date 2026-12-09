@@ -76,8 +76,8 @@ export default function AffiliateDemo() {
         aria-labelledby="affiliate-demo-title"
         className={s.affiliateVideo}
         src={`${mediaPath}.mp4`}
-        width={portrait ? 1080 : 1280}
-        height={portrait ? 1920 : 720}
+        width={portrait ? 1080 : 1920}
+        height={portrait ? 1920 : 1080}
         poster={`${mediaPath}.webp`}
         loop
         muted
