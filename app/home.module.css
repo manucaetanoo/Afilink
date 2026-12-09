@@ -105,7 +105,7 @@
 .button,
 .navbarRegister {
   background-color: var(--afilink-orange, #f78211);
-  color: var(--afilink-ink, #172847);
+  color: #fff;
 }
 
 .button:hover,
