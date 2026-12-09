@@ -11,13 +11,26 @@ import { getSellerNetAmount } from "@/lib/pricing";
 import { getFirstRenderableProductImage, getRenderableProductImageUrls } from "@/lib/product-images";
 import { getProductDigitalAccessMessage } from "@/lib/product-access";
 import { unstable_cache } from "next/cache";
-import ClassSample from "./ClassSample";
+import ClassSample, { type ClassSampleProps } from "./ClassSample";
 import s from "./product.module.css";
 
 const bodyFont = DM_Sans({ subsets: ["latin"], variable: "--detail-body" });
 const headingFont = Manrope({ subsets: ["latin"], variable: "--detail-heading" });
 const money = (value: number) => new Intl.NumberFormat("es-UY", { style: "currency", currency: "UYU", maximumFractionDigits: 0 }).format(value);
-const mobileRepairCourseId = "cmtwd5pla001p04jvvhq1qtih";
+const classSamples: Partial<Record<string, ClassSampleProps>> = {
+  cmtwd5pla001p04jvvhq1qtih: {
+    driveFileId: "1-UcZ9IyYoX4Fk-zCDkaywVTKdf_dmPWn",
+    thumbnail: "/img/reparacion-celulares-muestra.webp",
+    title: "Muestra de una clase de Reparación de Celulares",
+    caption: "Mirá 18 segundos de una clase real",
+  },
+  cmvf89437000008l2asdisk98: {
+    driveFileId: "1eH0w-iZE8zC1HrSrx9XJZL2V4VQDJitx",
+    thumbnail: "/img/postres-en-vaso-muestra.webp",
+    title: "Muestra de una clase de Postres en Vaso",
+    caption: "Mirá 21 segundos de una clase real",
+  },
+};
 
 export const revalidate = 60;
 export const dynamic = "force-static";
@@ -61,6 +74,7 @@ export default async function ProductPage({
   const product = await getCachedProduct(id);
 
   if (!product) notFound();
+  const classSample = classSamples[product.id];
 
   const sellerNet = getSellerNetAmount({
     price: product.price,
@@ -123,7 +137,7 @@ export default async function ProductPage({
             </aside>
 
             <div className={s.details}>
-              {product.id === mobileRepairCourseId && <ClassSample />}
+              {classSample && <ClassSample {...classSample} />}
               <section aria-labelledby="about-product">
                 <p className={s.eyebrow}>CONOCÉ EL PRODUCTO</p>
                 <h2 id="about-product">Qué vas a encontrar</h2>

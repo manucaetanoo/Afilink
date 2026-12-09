@@ -4,9 +4,14 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import s from "./product.module.css";
 
-const previewUrl = "https://drive.google.com/file/d/1-UcZ9IyYoX4Fk-zCDkaywVTKdf_dmPWn/preview";
+export type ClassSampleProps = {
+  driveFileId: string;
+  thumbnail: string;
+  title: string;
+  caption: string;
+};
 
-export default function ClassSample() {
+export default function ClassSample({ driveFileId, thumbnail, title, caption }: ClassSampleProps) {
   const [showPlayer, setShowPlayer] = useState(false);
   const playerRef = useRef<HTMLIFrameElement>(null);
 
@@ -27,7 +32,7 @@ export default function ClassSample() {
         {showPlayer ? "Cerrar muestra" : (
           <>
             <Image
-              src="/img/reparacion-celulares-muestra.webp"
+              src={thumbnail}
               alt=""
               width={720}
               height={405}
@@ -40,7 +45,7 @@ export default function ClassSample() {
                   <path d="M7 4v16l13-8L7 4Z" />
                 </svg>
               </span>
-              Mirá 18 segundos de una clase real
+              {caption}
             </span>
           </>
         )}
@@ -49,8 +54,8 @@ export default function ClassSample() {
         <iframe
           ref={playerRef}
           className={s.classSamplePlayer}
-          src={previewUrl}
-          title="Muestra de una clase de Reparación de Celulares"
+          src={`https://drive.google.com/file/d/${driveFileId}/preview`}
+          title={title}
           allow="autoplay 'none'"
           allowFullScreen
         />
