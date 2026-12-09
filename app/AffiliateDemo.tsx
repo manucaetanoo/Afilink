@@ -1,15 +1,32 @@
 "use client";
 
 import { PauseIcon, PlayIcon } from "@heroicons/react/24/outline";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import s from "./home.module.css";
 
-const demoSrc = "/videos/afilink-demo-afiliados.mp4";
+const demoPath = "/videos/afilink-demo-afiliados";
+const portraitQuery = "(max-width: 600px) and (orientation: portrait)";
+
+function subscribeToViewport(callback: () => void) {
+  const query = window.matchMedia(portraitQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function usePortraitVideo() {
+  return useSyncExternalStore(
+    subscribeToViewport,
+    () => window.matchMedia(portraitQuery).matches,
+    () => false,
+  );
+}
 
 export default function AffiliateDemo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playbackChoice = useRef<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
+  const portrait = usePortraitVideo();
+  const mediaPath = portrait ? `${demoPath}-mobile` : demoPath;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -38,7 +55,7 @@ export default function AffiliateDemo() {
       observer.disconnect();
       reducedMotion.removeEventListener("change", syncPlayback);
     };
-  }, []);
+  }, [portrait]);
 
   function togglePlayback() {
     const video = videoRef.current;
@@ -58,18 +75,19 @@ export default function AffiliateDemo() {
         ref={videoRef}
         aria-labelledby="affiliate-demo-title"
         className={s.affiliateVideo}
-        width={1280}
-        height={720}
-        poster="/videos/afilink-demo-afiliados.webp"
+        src={`${mediaPath}.mp4`}
+        width={portrait ? 1080 : 1280}
+        height={portrait ? 1920 : 720}
+        poster={`${mediaPath}.webp`}
         loop
         muted
         playsInline
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
+        onEmptied={() => setPlaying(false)}
       >
-        <source src={demoSrc} type="video/mp4" />
-        <a href={demoSrc}>Abrir el video</a>
+        <a href={`${mediaPath}.mp4`}>Abrir el video</a>
       </video>
       <figcaption className={s.demoCaption}>
         <span id="affiliate-demo-title">De recomendar a ganar</span>
